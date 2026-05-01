@@ -6,7 +6,7 @@ import type { MixerHandle } from "./audioMixer";
 type IAgoraRTCClient       = import("agora-rtc-sdk-ng").IAgoraRTCClient;
 type IMicrophoneAudioTrack = import("agora-rtc-sdk-ng").IMicrophoneAudioTrack;
 type ILocalVideoTrack      = import("agora-rtc-sdk-ng").ILocalVideoTrack;
-type ICustomAudioTrack     = import("agora-rtc-sdk-ng").ICustomAudioTrack;
+type ICustomAudioTrack     = import("agora-rtc-sdk-ng").ILocalAudioTrack;
 
 export interface Participant {
   uid: string | number;
@@ -130,7 +130,7 @@ export function useAgoraRoom(roomId: string, appId: string): AgoraRoomState {
 
         // ── Mic track ────────────────────────────────────────────────────
         const micTrack = await AgoraRTC.createMicrophoneAudioTrack({
-          encoderConfig: "music_high_quality_stereo",
+          encoderConfig: "high_quality_stereo",
           AEC: true,
           AGC: false,
           ANS: false,
@@ -190,7 +190,7 @@ export function useAgoraRoom(roomId: string, appId: string): AgoraRoomState {
 
       const customAudioTrack = AgoraRTC.createCustomAudioTrack({
         mediaStreamTrack: mixer.track,
-        encoderConfig: "music_high_quality_stereo",
+        encoderConfig: "high_quality_stereo",
       });
       mixedAudioTrackRef.current = customAudioTrack;
 
